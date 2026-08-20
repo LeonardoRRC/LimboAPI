@@ -31,6 +31,7 @@ Test server: [``ely.su``](https://hotmc.ru/minecraft-server-203216)
 - Send maps, items to player's virtual inventory
 - Display player's XP
 - Send Title, Chat, ActionBar
+- Show/update/remove a sidebar scoreboard for a limbo player (1.20.3+ clients)
 - Load world from world files like .schematic
 - and more...
 

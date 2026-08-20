@@ -49,12 +49,16 @@ import net.elytrium.limboapi.protocol.packets.s2c.ChangeGameStatePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkUnloadPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.DefaultSpawnPositionPacket;
+import net.elytrium.limboapi.protocol.packets.s2c.DisplayScoreboardPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.MapDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PlayerAbilitiesPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PositionRotationPacket;
+import net.elytrium.limboapi.protocol.packets.s2c.ResetScorePacket;
+import net.elytrium.limboapi.protocol.packets.s2c.ScoreboardObjectivePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.SetExperiencePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.SetSlotPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.TimeUpdatePacket;
+import net.elytrium.limboapi.protocol.packets.s2c.UpdateScorePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.UpdateTagsPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.UpdateViewPositionPacket;
 import net.elytrium.limboapi.utils.OverlayIntObjectMap;
@@ -425,6 +429,44 @@ public class LimboProtocol {
         createMapping(0x7F, ProtocolVersion.MINECRAFT_1_21_2, true),
         createMapping(0x84, ProtocolVersion.MINECRAFT_1_21_9, true),
         createMapping(0x86, ProtocolVersion.MINECRAFT_26_1, true)
+    );
+    // Scoreboard packets are only implemented for 1.20.3+: the modern (post-1.20.3) format allows arbitrary
+    // free-text score lines and drops the old 16-char-name/Team-prefix workaround, which we intentionally don't support.
+    register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
+        ScoreboardObjectivePacket.class, ScoreboardObjectivePacket::new,
+        createMapping(0x5C, ProtocolVersion.MINECRAFT_1_20_3, true),
+        createMapping(0x5E, ProtocolVersion.MINECRAFT_1_20_5, true),
+        createMapping(0x64, ProtocolVersion.MINECRAFT_1_21_2, true),
+        createMapping(0x63, ProtocolVersion.MINECRAFT_1_21_5, true),
+        createMapping(0x68, ProtocolVersion.MINECRAFT_1_21_9, true),
+        createMapping(0x6A, ProtocolVersion.MINECRAFT_26_1, true)
+    );
+    register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
+        DisplayScoreboardPacket.class, DisplayScoreboardPacket::new,
+        createMapping(0x55, ProtocolVersion.MINECRAFT_1_20_3, true),
+        createMapping(0x57, ProtocolVersion.MINECRAFT_1_20_5, true),
+        createMapping(0x5C, ProtocolVersion.MINECRAFT_1_21_2, true),
+        createMapping(0x5B, ProtocolVersion.MINECRAFT_1_21_5, true),
+        createMapping(0x60, ProtocolVersion.MINECRAFT_1_21_9, true),
+        createMapping(0x62, ProtocolVersion.MINECRAFT_26_1, true)
+    );
+    register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
+        UpdateScorePacket.class, UpdateScorePacket::new,
+        createMapping(0x5F, ProtocolVersion.MINECRAFT_1_20_3, true),
+        createMapping(0x61, ProtocolVersion.MINECRAFT_1_20_5, true),
+        createMapping(0x68, ProtocolVersion.MINECRAFT_1_21_2, true),
+        createMapping(0x67, ProtocolVersion.MINECRAFT_1_21_5, true),
+        createMapping(0x6C, ProtocolVersion.MINECRAFT_1_21_9, true),
+        createMapping(0x6E, ProtocolVersion.MINECRAFT_26_1, true)
+    );
+    register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
+        ResetScorePacket.class, ResetScorePacket::new,
+        createMapping(0x42, ProtocolVersion.MINECRAFT_1_20_3, true),
+        createMapping(0x44, ProtocolVersion.MINECRAFT_1_20_5, true),
+        createMapping(0x49, ProtocolVersion.MINECRAFT_1_21_2, true),
+        createMapping(0x48, ProtocolVersion.MINECRAFT_1_21_5, true),
+        createMapping(0x4D, ProtocolVersion.MINECRAFT_1_21_9, true),
+        createMapping(0x4F, ProtocolVersion.MINECRAFT_26_1, true)
     );
 
     register(LIMBO_STATE_REGISTRY, PacketDirection.SERVERBOUND,

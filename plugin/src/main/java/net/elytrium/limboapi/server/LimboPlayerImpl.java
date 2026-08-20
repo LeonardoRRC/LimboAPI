@@ -45,16 +45,22 @@ import net.elytrium.limboapi.api.protocol.packets.data.MapData;
 import net.elytrium.limboapi.api.protocol.packets.data.MapPalette;
 import net.elytrium.limboapi.injection.login.LoginTasksQueue;
 import net.elytrium.limboapi.protocol.packets.s2c.ChangeGameStatePacket;
+import net.elytrium.limboapi.protocol.packets.s2c.DisplayScoreboardPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.MapDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PlayerAbilitiesPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PositionRotationPacket;
+import net.elytrium.limboapi.protocol.packets.s2c.ScoreboardObjectivePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.SetSlotPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.TimeUpdatePacket;
+import net.elytrium.limboapi.protocol.packets.s2c.UpdateScorePacket;
 import net.elytrium.limboapi.server.world.SimpleItem;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import net.kyori.adventure.nbt.IntBinaryTag;
+import net.kyori.adventure.text.Component;
 
 public class LimboPlayerImpl implements LimboPlayer {
+
+  private static final String SCOREBOARD_OBJECTIVE = "limboapi_sb";
 
   private final LimboAPI plugin;
   private final LimboImpl server;
@@ -64,6 +70,7 @@ public class LimboPlayerImpl implements LimboPlayer {
   private final ProtocolVersion version;
 
   private GameMode gameMode = GameMode.ADVENTURE;
+  private int scoreboardLineCount;
 
   public LimboPlayerImpl(LimboAPI plugin, LimboImpl server, ConnectedPlayer player) {
     this.plugin = plugin;
@@ -370,5 +377,34 @@ public class LimboPlayerImpl implements LimboPlayer {
   @Override
   public void setWorldTime(long ticks) {
     this.writePacketAndFlush(new TimeUpdatePacket(ticks, ticks));
+  }
+
+  @Override
+  public void setScoreboard(Component title, List<Component> lines) {
+    this.scoreboardLineCount = lines.size();
+
+    this.writePacket(new ScoreboardObjectivePacket(SCOREBOARD_OBJECTIVE, ScoreboardObjectivePacket.CREATE, title));
+    this.writePacket(new DisplayScoreboardPacket(DisplayScoreboardPacket.SIDEBAR, SCOREBOARD_OBJECTIVE));
+    for (int i = 0; i < this.scoreboardLineCount; ++i) {
+      this.writePacket(new UpdateScorePacket(this.scoreboardEntryName(i), SCOREBOARD_OBJECTIVE, this.scoreboardLineCount - i, lines.get(i)));
+    }
+
+    this.flushPackets();
+  }
+
+  @Override
+  public void updateScoreboardLine(int index, Component line) {
+    this.writePacketAndFlush(
+        new UpdateScorePacket(this.scoreboardEntryName(index), SCOREBOARD_OBJECTIVE, this.scoreboardLineCount - index, line)
+    );
+  }
+
+  @Override
+  public void removeScoreboard() {
+    this.writePacketAndFlush(new ScoreboardObjectivePacket(SCOREBOARD_OBJECTIVE, ScoreboardObjectivePacket.REMOVE, null));
+  }
+
+  private String scoreboardEntryName(int index) {
+    return "line" + index;
   }
 }

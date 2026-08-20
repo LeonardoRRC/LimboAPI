@@ -10,11 +10,13 @@ package net.elytrium.limboapi.api.player;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import java.awt.image.BufferedImage;
+import java.util.List;
 import java.util.concurrent.ScheduledExecutorService;
 import net.elytrium.limboapi.api.Limbo;
 import net.elytrium.limboapi.api.material.VirtualItem;
 import net.elytrium.limboapi.api.protocol.item.ItemComponentMap;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
+import net.kyori.adventure.text.Component;
 
 public interface LimboPlayer {
 
@@ -75,4 +77,21 @@ public interface LimboPlayer {
   int getPing();
 
   void setWorldTime(long ticks);
+
+  /**
+   * Creates (or replaces) the sidebar scoreboard for this player, in top-to-bottom {@code lines} order.
+   * Only supported on Minecraft 1.20.3+ clients; callers must check the protocol version themselves.
+   */
+  void setScoreboard(Component title, List<Component> lines);
+
+  /**
+   * Updates a single scoreboard line previously set via {@link #setScoreboard(Component, List)}, without
+   * resending the whole board. {@code index} must refer to a line that already exists.
+   */
+  void updateScoreboardLine(int index, Component line);
+
+  /**
+   * Removes the sidebar scoreboard previously set via {@link #setScoreboard(Component, List)}, if any.
+   */
+  void removeScoreboard();
 }
