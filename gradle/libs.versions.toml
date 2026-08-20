@@ -6,7 +6,8 @@ gradle-shadow = "9.4.0" # https://github.com/GradleUp/shadow
 gradle-spotbugs = "6.4.8" # https://github.com/spotbugs/spotbugs-gradle-plugin
 minecraft-adventure = "4.15.0" # https://github.com/KyoriPowered/adventure
 minecraft-bstats = "3.0.0" # https://github.com/Bastian/bStats
-minecraft-velocity = "3.5.0-SNAPSHOT" # https://github.com/PaperMC/Velocity
+minecraft-velocity = "4.0.0" # https://github.com/PaperMC/Velocity
+minecraft-velocity-proxy-build = "4.0.0-SNAPSHOT" # https://github.com/PaperMC/Velocity (no stable 4.0.0 build mirrored by Elytrium)
 tool-commons-io = "2.6" # https://github.com/apache/commons-io
 tool-fastutil = "8.5.11" # https://github.com/vigna/fastutil/
 tool-google-guava = "28.0-jre" # https://github.com/google/guava
@@ -23,7 +24,7 @@ minecraft-adventure-nbt = { module = "net.kyori:adventure-nbt", version.ref = "m
 minecraft-bstats-velocity = { module = "org.bstats:bstats-velocity", version.ref = "minecraft-bstats" }
 minecraft-velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "minecraft-velocity" }
 minecraft-velocity-native = { module = "com.velocitypowered:velocity-native", version.ref = "minecraft-velocity" }
-minecraft-velocity-proxy = { module = "com.velocitypowered:velocity-proxy", version.ref = "minecraft-velocity" }
+minecraft-velocity-proxy = { module = "com.velocitypowered:velocity-proxy", version.ref = "minecraft-velocity-proxy-build" }
 tool-commons-io = { module = "commons-io:commons-io", version.ref = "tool-commons-io" }
 tool-fastutil = { module = "it.unimi.dsi:fastutil-core", version.ref = "tool-fastutil" }
 tool-google-guava = { module = "com.google.guava:guava", version.ref = "tool-google-guava" }

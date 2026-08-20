@@ -13,7 +13,7 @@ plugins() {
 }
 
 compileJava() {
-  getOptions().getRelease().set(21)
+  getOptions().getRelease().set(25)
   getOptions().setEncoding("UTF-8")
 }
 

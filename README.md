@@ -14,6 +14,11 @@ Library for sending players to virtual servers (called limbo) \
 
 Test server: [``ely.su``](https://hotmc.ru/minecraft-server-203216)
 
+## Requirements
+
+- Java 25 or higher
+- [Velocity](https://papermc.io/software/velocity) 4.0.0 or higher
+
 ## See also
 
 - [LimboAuth](https://github.com/Elytrium/LimboAuth) - Auth System built in virtual server (Limbo). Uses BCrypt, has TOTP 2FA feature. Supports literally any database due to OrmLite.
